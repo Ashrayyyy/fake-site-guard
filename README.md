@@ -1,0 +1,3 @@
+# Fake Site Guard
+
+A Chrome extension, built Singapore-first, that warns people **before** they give their password, NRIC or card details to a fake bank or government website. Instead of only checking a list of known scam sites, it asks: *who does this page claim to be, and is this actually their website?* A Python backend checks the address against a verified list of official Singapore sites, spots lookalike and brand-new domains, and uses AI to read the page (and, only if the user asks, a screenshot) to find which organization it claims to be and which scam pressure tactics it uses. Plain, readable rules make the final decision, and the warning explains why in plain language, in English, Chinese, Malay or Tamil. Built for SLAY HACKS 2026.
