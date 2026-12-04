@@ -1,0 +1,87 @@
+{
+  "description": "Trusted organizations for Fake Site Guard. Real domains are left empty on purpose: fill each one in from the organization's own official website, then set verified to true. Never add a real domain from memory.",
+  "last_updated": "2026-12-05",
+  "organizations": [
+    {
+      "name": "Singpass",
+      "type": "identity",
+      "official_domains": [],
+      "aliases": ["SingPass", "singpass"],
+      "verified": false,
+      "note": "Real organization. Singapore's national digital identity login, legitimate for any organization: a real Singpass login page is trusted. The threat is a fake Singpass page on a lookalike address. Fill in the official domain from the organization's own website, then set verified to true."
+    },
+    {
+      "name": "Singapore Government",
+      "type": "government",
+      "official_domains": [],
+      "suffix_rule": ".gov.sg",
+      "aliases": ["Singapore Government", "SG Government"],
+      "verified": false,
+      "note": "ONE suffix rule instead of a domain list: any hostname ending with .gov.sg is trusted. x.gov.sg matches; gov.sg.evil.com and gov-sg-login.com do not. Confirm the suffix on an official government website, then set verified to true."
+    },
+    {
+      "name": "DBS Bank",
+      "type": "bank",
+      "official_domains": [],
+      "aliases": ["DBS", "DBS Bank", "POSB"],
+      "verified": false,
+      "note": "Real organization. POSB is part of DBS. Fill in the official domain from the organization's own website, then set verified to true."
+    },
+    {
+      "name": "OCBC Bank",
+      "type": "bank",
+      "official_domains": [],
+      "aliases": ["OCBC", "OCBC Bank", "Oversea-Chinese Banking Corporation"],
+      "verified": false,
+      "note": "Real organization. Fill in the official domain from the organization's own website, then set verified to true."
+    },
+    {
+      "name": "United Overseas Bank",
+      "type": "bank",
+      "official_domains": [],
+      "aliases": ["UOB", "United Overseas Bank"],
+      "verified": false,
+      "note": "Real organization. Fill in the official domain from the organization's own website, then set verified to true."
+    },
+    {
+      "name": "Maybank",
+      "type": "bank",
+      "official_domains": [],
+      "aliases": ["Maybank", "Malayan Banking", "Maybank Singapore"],
+      "verified": false,
+      "note": "Real organization. Fill in the official domain from the organization's own website, then set verified to true."
+    },
+    {
+      "name": "Standard Chartered",
+      "type": "bank",
+      "official_domains": [],
+      "aliases": ["Standard Chartered", "StanChart", "Standard Chartered Bank"],
+      "verified": false,
+      "note": "Real organization. Fill in the official domain from the organization's own website, then set verified to true."
+    },
+    {
+      "name": "Bank of Example",
+      "type": "bank",
+      "official_domains": ["bankofexample.com"],
+      "aliases": ["Bank of Example", "Example Bank"],
+      "verified": true,
+      "note": "Fictional demo organization created for this project. Not a real bank. Its domain is trusted by definition because we made it up."
+    },
+    {
+      "name": "ExamplePass",
+      "type": "identity",
+      "official_domains": ["examplepass.com"],
+      "aliases": ["ExamplePass", "Example Pass"],
+      "verified": true,
+      "note": "Fictional demo organization: a pretend national ID login standing in for Singpass. Not a real service. Its domain is trusted by definition because we made it up."
+    },
+    {
+      "name": "Example Revenue Authority",
+      "type": "government",
+      "official_domains": ["example-revenue.com"],
+      "aliases": ["Example Revenue Authority", "Example Revenue"],
+      "verified": true,
+      "note": "Fictional demo organization: a pretend tax authority. Not a real agency. Its domain is trusted by definition because we made it up."
+    }
+  ]
+}
