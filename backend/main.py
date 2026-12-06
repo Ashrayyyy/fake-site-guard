@@ -4,6 +4,7 @@ from fastapi import FastAPI
 from pathlib import Path
 import json
 import tldextract
+from main import find_org_from_url
 
 app = FastAPI()
 
@@ -87,3 +88,20 @@ def find_org_from_url(url: str) -> Optional[dict]:
 
     # 4. No match
     return None
+
+tests = [
+    ("https://bankofexample.com/login", "Bank of Example"),
+    ("https://login.bankofexample.com", "Bank of Example"),
+    ("https://bankofexample.com.evil-site.xyz", None),
+    ("https://bankofexample-secure-login.com", None),
+    ("https://example.gov.sg", "Singapore Government"),
+    ("https://sub.example.gov.sg", "Singapore Government"),
+    ("https://something.gov.sg.evil-site.xyz", None),
+    ("https://gov-sg-login.com", None),
+]
+
+for url, expected in tests:
+    result = find_org_from_url(url)
+    name = result["name"] if result else None
+    status = "✓" if name == expected else "✗"
+    print(f"{status} {url} -> {name} (expected: {expected})")
