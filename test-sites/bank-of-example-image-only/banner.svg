@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="120" viewBox="0 0 640 120" role="img">
+  <!-- The organization name exists ONLY in this image, never in the page's text. -->
+  <rect width="640" height="120" rx="14" fill="#0f4c5c"/>
+  <rect x="22" y="22" width="76" height="76" rx="16" fill="#e0a458"/>
+  <path d="M42 80 V40 H64 a13 13 0 0 1 0 26 H42" fill="none" stroke="#0f4c5c" stroke-width="9" stroke-linejoin="round"/>
+  <circle cx="80" cy="80" r="9" fill="#0f4c5c"/>
+  <text x="122" y="62" font-family="Segoe UI, Arial, sans-serif" font-size="40" font-weight="700" fill="#ffffff">Bank of Example</text>
+  <text x="124" y="90" font-family="Segoe UI, Arial, sans-serif" font-size="18" fill="#cfe3e8">Banking made simple</text>
+</svg>

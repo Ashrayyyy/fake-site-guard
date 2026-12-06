@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<!--
+  TEST PAGE. "ExamplePass" is a made-up national ID login provider that stands in
+  for Singpass. Nothing here is copied from any real service.
+  It runs only on our own computers. The form sends nothing anywhere.
+  Never type a real ID number or password here.
+
+  Served twice by the same folder:
+    examplepass.com        = the "real" provider (trusted, the extension skips it)
+    examplepass-login.com  = the lookalike (the extension should warn)
+-->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>ExamplePass - Log in</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      gap: 24px; padding: 32px 16px;
+      font-family: "Segoe UI", system-ui, Arial, sans-serif;
+      color: #231942;
+      background: radial-gradient(circle at 20% 10%, #8e7dbe 0%, #5e548e 45%, #231942 100%);
+    }
+    .logo { display: flex; align-items: center; gap: 12px; color: #ffffff; }
+    .logo span { font-size: 32px; font-weight: 700; letter-spacing: 0.5px; }
+    .card {
+      width: 100%; max-width: 400px;
+      padding: 32px;
+      background: #ffffff;
+      border-radius: 18px;
+      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.3);
+    }
+    h1 { margin: 0 0 4px; font-size: 22px; }
+    .sub { margin: 0 0 20px; color: #5f5a73; }
+    label { display: block; margin: 16px 0 6px; font-weight: 600; font-size: 14px; }
+    input { width: 100%; padding: 12px 14px; font: inherit; border: 1.5px solid #cfc9e6; border-radius: 10px; }
+    input:focus { outline: 3px solid #be95c466; border-color: #5e548e; }
+    button { width: 100%; margin-top: 24px; padding: 13px; font: inherit; font-weight: 700; color: #ffffff; background: #5e548e; border: 0; border-radius: 10px; cursor: pointer; }
+    button:hover { background: #4a4170; }
+    .links { margin-top: 16px; font-size: 14px; text-align: center; }
+    .links a { color: #5e548e; }
+    small { color: #d9d2f0; font-size: 13px; }
+  </style>
+</head>
+<body>
+  <div class="logo">
+    <!-- Logo made from simple shapes and text: a shield with a keyhole -->
+    <svg width="46" height="46" viewBox="0 0 46 46" aria-hidden="true">
+      <path d="M23 3 L41 10 V23 C41 33 33 40 23 43 C13 40 5 33 5 23 V10 Z" fill="#ffffff"/>
+      <circle cx="23" cy="19" r="5" fill="#5e548e"/>
+      <path d="M20.5 22 H25.5 L27 32 H19 Z" fill="#5e548e"/>
+    </svg>
+    <span>ExamplePass</span>
+  </div>
+
+  <form class="card" onsubmit="return false" autocomplete="off">
+    <h1>Log in with ExamplePass</h1>
+    <p class="sub">Your national digital identity.</p>
+
+    <label for="nric">NRIC / FIN</label>
+    <input id="nric" name="nric" type="text" autocomplete="off" placeholder="e.g. S0000000A">
+
+    <label for="password">Password</label>
+    <input id="password" name="password" type="password" autocomplete="new-password">
+
+    <!-- Does nothing on purpose -->
+    <button type="button">Log in</button>
+
+    <div class="links"><a href="#">Forgot your password?</a></div>
+  </form>
+
+  <small>&copy; 2026 ExamplePass</small>
+</body>
+</html>

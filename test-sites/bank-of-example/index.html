@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<!--
+  TEST PAGE. "Bank of Example" is a made-up bank used only to test Fake Site Guard.
+  It runs only on our own computers. The form sends nothing anywhere.
+  Never type a real password here.
+-->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Bank of Example - Login</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: "Segoe UI", system-ui, Arial, sans-serif;
+      color: #17323b;
+      background: linear-gradient(180deg, #eaf3f4 0%, #f7f4ec 100%);
+    }
+    header {
+      display: flex; align-items: center; gap: 14px;
+      padding: 18px 32px;
+      background: #0f4c5c;
+      color: #ffffff;
+    }
+    .brand { font-size: 24px; font-weight: 700; letter-spacing: 0.3px; }
+    .brand small { display: block; font-size: 12px; font-weight: 400; opacity: 0.8; letter-spacing: 0; }
+    nav { margin-left: auto; display: flex; gap: 24px; font-size: 15px; opacity: 0.9; }
+    main { display: flex; justify-content: center; padding: 48px 16px; }
+    .card {
+      width: 100%; max-width: 420px;
+      padding: 32px;
+      background: #ffffff;
+      border-radius: 14px;
+      border-top: 6px solid #e0a458;
+      box-shadow: 0 10px 30px rgba(15, 76, 92, 0.15);
+    }
+    h1 { margin: 0 0 4px; font-size: 24px; }
+    .sub { margin: 0 0 24px; color: #52707a; }
+    label { display: block; margin: 16px 0 6px; font-weight: 600; font-size: 14px; }
+    input {
+      width: 100%; padding: 12px 14px;
+      font: inherit;
+      border: 1.5px solid #b9cbd0; border-radius: 8px;
+    }
+    input:focus { outline: 3px solid #e0a45866; border-color: #0f4c5c; }
+    button {
+      width: 100%; margin-top: 24px; padding: 13px;
+      font: inherit; font-weight: 700; color: #ffffff;
+      background: #0f4c5c; border: 0; border-radius: 8px; cursor: pointer;
+    }
+    button:hover { background: #0b3a47; }
+    .links { margin-top: 16px; font-size: 14px; display: flex; justify-content: space-between; }
+    .links a { color: #0f4c5c; }
+    footer { text-align: center; padding: 24px; font-size: 13px; color: #52707a; }
+  </style>
+</head>
+<body>
+  <header>
+    <!-- Logo made from simple shapes and text -->
+    <svg width="48" height="48" viewBox="0 0 48 48" aria-hidden="true">
+      <rect x="2" y="2" width="44" height="44" rx="10" fill="#e0a458"/>
+      <path d="M12 36 V14 H26 a7 7 0 0 1 0 14 H12" fill="none" stroke="#0f4c5c" stroke-width="5" stroke-linejoin="round"/>
+      <circle cx="34" cy="34" r="5" fill="#0f4c5c"/>
+    </svg>
+    <div class="brand">Bank of Example<small>Banking made simple</small></div>
+    <nav><span>Personal</span><span>Business</span><span>Help</span></nav>
+  </header>
+
+  <main>
+    <form class="card" onsubmit="return false" autocomplete="off">
+      <h1>Log in to Internet Banking</h1>
+      <p class="sub">Welcome back. Please enter your details.</p>
+
+      <label for="username">Username</label>
+      <input id="username" name="username" type="text" autocomplete="off">
+
+      <label for="password">Password</label>
+      <input id="password" name="password" type="password" autocomplete="new-password">
+
+      <!-- Does nothing on purpose -->
+      <button type="button">Log in</button>
+
+      <div class="links"><a href="#">Forgot your password?</a><a href="#">Register</a></div>
+    </form>
+  </main>
+
+  <footer>&copy; 2026 Bank of Example. All rights reserved.</footer>
+</body>
+</html>

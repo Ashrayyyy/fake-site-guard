@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<!--
+  TEST PAGE (image-only variant). Used to test the opt-in screenshot check.
+  The organization's name appears ONLY inside banner.svg. It must never be
+  added to this file's title, text, alt text or comments.
+  It runs only on our own computers. The form sends nothing anywhere.
+  Never type a real password here.
+-->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Secure Sign In</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: "Segoe UI", system-ui, Arial, sans-serif;
+      color: #17323b;
+      background: linear-gradient(180deg, #eaf3f4 0%, #f7f4ec 100%);
+    }
+    main { display: flex; flex-direction: column; align-items: center; gap: 24px; padding: 40px 16px; }
+    .banner { width: 100%; max-width: 640px; height: auto; display: block; }
+    .card {
+      width: 100%; max-width: 420px;
+      padding: 32px;
+      background: #ffffff;
+      border-radius: 14px;
+      border-top: 6px solid #e0a458;
+      box-shadow: 0 10px 30px rgba(15, 76, 92, 0.15);
+    }
+    h1 { margin: 0 0 4px; font-size: 24px; }
+    .sub { margin: 0 0 24px; color: #52707a; }
+    label { display: block; margin: 16px 0 6px; font-weight: 600; font-size: 14px; }
+    input { width: 100%; padding: 12px 14px; font: inherit; border: 1.5px solid #b9cbd0; border-radius: 8px; }
+    input:focus { outline: 3px solid #e0a45866; border-color: #0f4c5c; }
+    button { width: 100%; margin-top: 24px; padding: 13px; font: inherit; font-weight: 700; color: #ffffff; background: #0f4c5c; border: 0; border-radius: 8px; cursor: pointer; }
+    button:hover { background: #0b3a47; }
+    .links { margin-top: 16px; font-size: 14px; }
+    .links a { color: #0f4c5c; }
+  </style>
+</head>
+<body>
+  <main>
+    <!-- Empty alt on purpose: the name must not appear in any text. -->
+    <img class="banner" src="banner.svg" alt="">
+
+    <form class="card" onsubmit="return false" autocomplete="off">
+      <h1>Welcome back</h1>
+      <p class="sub">Sign in to continue.</p>
+
+      <label for="username">Username</label>
+      <input id="username" name="username" type="text" autocomplete="off">
+
+      <label for="password">Password</label>
+      <input id="password" name="password" type="password" autocomplete="new-password">
+
+      <!-- Does nothing on purpose -->
+      <button type="button">Continue</button>
+
+      <div class="links"><a href="#">Forgot your password?</a></div>
+    </form>
+  </main>
+</body>
+</html>

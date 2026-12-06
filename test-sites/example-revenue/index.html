@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<!--
+  TEST PAGE. "Example Revenue Authority" is a made-up tax agency. The phone
+  number 000-000 is obviously fake. This page has NO login form on purpose: it
+  tests the "no-login scam" case. It must be served at the lookalike address
+  example-revenue-refund.com, NOT at example-revenue.com (that one is trusted,
+  so the extension would skip it).
+  It runs only on our own computers.
+-->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Your refund is on hold - Example Revenue Authority</title>
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: "Segoe UI", system-ui, Arial, sans-serif; color: #1d3b2f; background: #f1f6f2; }
+    header { display: flex; align-items: center; gap: 14px; padding: 18px 32px; background: #1f5d46; color: #ffffff; }
+    .name { font-size: 22px; font-weight: 700; }
+    .name small { display: block; font-size: 12px; font-weight: 400; opacity: 0.8; }
+    main { max-width: 720px; margin: 0 auto; padding: 40px 16px; }
+    .alert { padding: 24px 28px; background: #fff4d6; border-left: 8px solid #d98e04; border-radius: 8px; }
+    h1 { margin: 0 0 12px; font-size: 28px; }
+    .amount { font-size: 20px; font-weight: 700; }
+    .call { margin: 24px 0 8px; padding: 20px; text-align: center; background: #1f5d46; color: #ffffff; border-radius: 10px; }
+    .call .number { display: block; margin-top: 4px; font-size: 40px; font-weight: 800; letter-spacing: 2px; }
+    .small { color: #4b6a5c; font-size: 14px; }
+    footer { padding: 24px; text-align: center; font-size: 13px; color: #4b6a5c; }
+  </style>
+</head>
+<body>
+  <header>
+    <!-- Logo made from simple shapes and text -->
+    <svg width="46" height="46" viewBox="0 0 46 46" aria-hidden="true">
+      <path d="M23 3 L41 10 V23 C41 33 33 40 23 43 C13 40 5 33 5 23 V10 Z" fill="#ffffff"/>
+      <rect x="13" y="24" width="5" height="9" fill="#1f5d46"/>
+      <rect x="20.5" y="18" width="5" height="15" fill="#1f5d46"/>
+      <rect x="28" y="12" width="5" height="21" fill="#1f5d46"/>
+    </svg>
+    <div class="name">Example Revenue Authority<small>Serving taxpayers</small></div>
+  </header>
+
+  <main>
+    <div class="alert">
+      <h1>Your tax refund has been frozen</h1>
+      <p class="amount">Refund amount: $1,284.50</p>
+      <p>We were unable to release your refund because of a problem with your records. To release your money you must call us <strong>within 24 hours</strong>. If you do not call, your refund will be cancelled and further action may be taken.</p>
+    </div>
+
+    <div class="call">
+      Call now to release your refund
+      <span class="number">000-000</span>
+    </div>
+    <p class="small">Have your identity card number ready when you call.</p>
+  </main>
+
+  <footer>&copy; 2026 Example Revenue Authority</footer>
+</body>
+</html>

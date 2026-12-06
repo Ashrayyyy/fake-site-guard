@@ -1,0 +1,29 @@
+{
+  "manifest_version": 3,
+  "name": "Fake Site Guard",
+  "version": "0.7.0",
+  "permissions": ["storage", "activeTab"],
+  "host_permissions": ["http://localhost:8000/*"],
+  "action": {
+    "default_title": "Fake Site Guard",
+    "default_popup": "popup.html"
+  },
+  "description": "Warns you before you enter your password on a fake bank or government website.",
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": ["keywords.js", "warning.js", "content.js"],
+      "run_at": "document_idle"
+    }
+  ],
+  "web_accessible_resources": [
+    {
+      "resources": ["trusted_domains.json"],
+      "matches": ["<all_urls>"],
+      "use_dynamic_url": true
+    }
+  ]
+}
