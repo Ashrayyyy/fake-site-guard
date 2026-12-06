@@ -1,10 +1,10 @@
 from pydantic import BaseModel, Field
-from typing import Optional, List, Literal
+from typing import Optional, List, Literal, Tuple
 from fastapi import FastAPI
 from pathlib import Path
 import json
 import tldextract
-from main import find_org_from_url
+from rapidfuzz import fuzz
 
 app = FastAPI()
 
@@ -89,19 +89,48 @@ def find_org_from_url(url: str) -> Optional[dict]:
     # 4. No match
     return None
 
-tests = [
-    ("https://bankofexample.com/login", "Bank of Example"),
-    ("https://login.bankofexample.com", "Bank of Example"),
-    ("https://bankofexample.com.evil-site.xyz", None),
-    ("https://bankofexample-secure-login.com", None),
-    ("https://example.gov.sg", "Singapore Government"),
-    ("https://sub.example.gov.sg", "Singapore Government"),
-    ("https://something.gov.sg.evil-site.xyz", None),
-    ("https://gov-sg-login.com", None),
-]
 
-for url, expected in tests:
-    result = find_org_from_url(url)
-    name = result["name"] if result else None
-    status = "✓" if name == expected else "✗"
-    print(f"{status} {url} -> {name} (expected: {expected})")
+def find_lookalike(registered_domain: str, threshold: int = 85) -> Optional[Tuple[dict, int]]:
+    """
+    Check if a registered domain looks similar to any official domain.
+    Returns (org_dict, similarity_score) if a match is found above threshold, else None.
+    
+    Only compares against organizations that have verified official_domains.
+    Uses two rapidfuzz scorers:
+    - WRatio: catches misspellings (bankofexarnple.com vs bankofexample.com)
+    - partial_ratio: catches brand + extra words (bankofexample-secure-login.com)
+    """
+    # Ignore very short domains to avoid false positives (like apple.com matching bankofexample.com)
+    if len(registered_domain) < 10:
+        return None
+
+    best_match = None
+    best_score = 0
+    best_org = None
+
+    for org in OFFICIAL_SITES["organizations"]:
+        for official_domain in org.get("official_domains", []):
+            # Skip empty domains (unverified real orgs)
+            if not official_domain:
+                continue
+            
+            # Skip if the domain is an exact match (exact match is handled by find_org_from_url)
+            if registered_domain == official_domain:
+                continue
+            
+            # Score 1: WRatio for misspellings
+            score1 = fuzz.WRatio(registered_domain, official_domain)
+            # Score 2: partial_ratio for brand + extra words
+            score2 = fuzz.partial_ratio(registered_domain, official_domain)
+            
+            # Use the higher of the two scores
+            score = max(score1, score2)
+            
+            if score > best_score:
+                best_score = score
+                best_match = official_domain
+                best_org = org
+
+    if best_score >= threshold and best_org:
+        return (best_org, best_score)
+    return None
